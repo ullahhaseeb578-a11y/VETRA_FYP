@@ -41,7 +41,7 @@ ABBREVIATIONS = (
     "vol.",
     "ch.",
 )
-_SENTENCE_BOUNDARY_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\[(])")
+_SENTENCE_BOUNDARY_RE = re.compile(r"(?<=[.!?])\s+")
 
 # Normative requirement obligation patterns.
 OBLIGATION_PATTERNS = re.compile(
