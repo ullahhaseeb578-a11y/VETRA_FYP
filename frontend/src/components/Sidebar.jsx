@@ -30,6 +30,7 @@ function Sidebar({ mobileOpen, onCloseMobile }) {
         <p className="px-3 pb-2 font-mono text-[10px] font-medium uppercase tracking-widest text-neutral-500">
           Workspace
         </p>
+
         <button
           type="button"
           onClick={onCloseMobile}
@@ -40,13 +41,6 @@ function Sidebar({ mobileOpen, onCloseMobile }) {
           <span>Upload SRS</span>
         </button>
       </nav>
-
-      {/* Footer */}
-      <div className="border-t border-neutral-800 px-5 py-4">
-        <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
-          PDF &amp; DOCX · Max 50 MB
-        </p>
-      </div>
     </div>
   );
 
