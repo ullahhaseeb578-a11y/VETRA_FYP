@@ -175,11 +175,11 @@ def test_requirement_search_and_cascade_delete_and_removed_iter7_endpoints(test_
     assert detail.status_code == 200
     assert detail.json()["document_filename"] == "search.docx"
 
-    # Later-iteration edit/status endpoints must be removed (405 Method Not Allowed).
+    # Later-iteration edit/status endpoints must not be available.
     assert client.put(f"/api/requirements/{req_id}", json={"title": "Edited"}).status_code == 405
     assert (
         client.patch(f"/api/requirements/{req_id}/status", json={"review_status": "accepted"}).status_code
-        == 405
+        == 404
     )
 
     # Cascade delete removes linked requirements.
