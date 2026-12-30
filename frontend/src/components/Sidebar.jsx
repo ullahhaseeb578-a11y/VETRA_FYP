@@ -1,7 +1,8 @@
-import { RefreshCw, Upload, X } from 'lucide-react';
+
+import { Upload, X } from 'lucide-react';
 import vetraLogo from '../assets/vetra-logo.png';
 
-function Sidebar({ mobileOpen, onCloseMobile, backendStatus, onRetryHealth }) {
+function Sidebar({ mobileOpen, onCloseMobile }) {
   const sidebarContent = (
     <div className="flex h-full flex-col bg-black text-neutral-100">
       {/* Brand header */}
@@ -24,7 +25,7 @@ function Sidebar({ mobileOpen, onCloseMobile, backendStatus, onRetryHealth }) {
         </button>
       </div>
 
-      {/* Navigation (single active screen for now) */}
+      {/* Navigation */}
       <nav className="flex-1 px-3 py-5" aria-label="Main navigation">
         <p className="px-3 pb-2 font-mono text-[10px] font-medium uppercase tracking-widest text-neutral-500">
           Workspace
@@ -40,40 +41,9 @@ function Sidebar({ mobileOpen, onCloseMobile, backendStatus, onRetryHealth }) {
         </button>
       </nav>
 
-      {/* Footer status */}
+      {/* Footer */}
       <div className="border-t border-neutral-800 px-5 py-4">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs text-neutral-300">
-            <span
-              className={`h-2 w-2 shrink-0 rounded-full ${
-                backendStatus === 'online'
-                  ? 'bg-white'
-                  : backendStatus === 'offline'
-                    ? 'border border-neutral-400 bg-transparent'
-                    : 'bg-neutral-500'
-              }`}
-              aria-hidden="true"
-            />
-            <span className="font-medium">
-              {backendStatus === 'online'
-                ? 'API Online'
-                : backendStatus === 'offline'
-                  ? 'API Offline'
-                  : 'Checking API...'}
-            </span>
-          </div>
-          {backendStatus === 'offline' && onRetryHealth && (
-            <button
-              type="button"
-              onClick={onRetryHealth}
-              aria-label="Retry backend health check"
-              className="rounded p-1 text-neutral-400 transition-colors hover:bg-neutral-900 hover:text-white"
-            >
-              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
-          )}
-        </div>
-        <p className="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+        <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
           PDF &amp; DOCX · Max 50 MB
         </p>
       </div>
