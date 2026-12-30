@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment files and local secrets
+.env
+backend/.env
+*.env.local
+
+# Local SQLite database and uploaded SRS files
+backend/*.db
+backend/*.sqlite3
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# OS / Editor / Stray files
+.DS_Store
+Thumbs.db
+*.lnk
+
+# Local VS Code settings
+.vscode/
